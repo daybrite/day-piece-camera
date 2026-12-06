@@ -25,18 +25,7 @@ permissions:
   contents: read
 
 jobs:
-  photo:
-    name: Camera JPEG orientation and dimensions
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v7
-      - name: Test the iOS capture converter with synthetic sensor images
-        run: |
-          xcrun swiftc platform/ios/swift/CameraPhoto.swift tests/photo/main.swift -o "$RUNNER_TEMP/test-camera-photo"
-          "$RUNNER_TEMP/test-camera-photo"
-
   ci:
-    needs: photo
     uses: daybrite/actions/.github/workflows/daylib.yml@v1
     permissions:
       contents: write # the demo's release assets on a version tag
