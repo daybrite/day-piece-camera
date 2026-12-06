@@ -222,36 +222,20 @@ final class DayCameraCapture: NSObject, AVCapturePhotoCaptureDelegate {
             view.send(ERROR, error.localizedDescription)
             return
         }
-        guard let raw = photo.fileDataRepresentation() else {
+        guard let raw = photo.fileDataRepresentation(), let jpeg = capturedJPEG(raw) else {
             view.send(ERROR, "the photo has no file representation")
             return
-        }
-        // The sensor's pixels carry an EXIF rotation. A photo is handed over upright, so a
-        // viewer that ignores EXIF shows it right too: redraw when the orientation is not `.up`.
-        var data = raw
-        var width = 0
-        var height = 0
-        if let image = UIImage(data: raw) {
-            if image.imageOrientation != .up {
-                let renderer = UIGraphicsImageRenderer(size: image.size)
-                let redrawn = renderer.image { _ in image.draw(in: CGRect(origin: .zero, size: image.size)) }
-                if let jpeg = redrawn.jpegData(compressionQuality: 0.92) {
-                    data = jpeg
-                }
-            }
-            width = Int(image.size.width * image.scale)
-            height = Int(image.size.height * image.scale)
         }
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("day-camera", isDirectory: true)
         let file = dir.appendingPathComponent(UUID().uuidString + ".jpg")
         do {
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-            try data.write(to: file, options: .atomic)
+            try jpeg.data.write(to: file, options: .atomic)
         } catch {
             view.send(ERROR, error.localizedDescription)
             return
         }
-        view.send(PHOTO, "\(file.path)\u{1F}\(width)\u{1F}\(height)")
+        view.send(PHOTO, "\(file.path)\u{1F}\(jpeg.width)\u{1F}\(jpeg.height)")
     }
 }
 
