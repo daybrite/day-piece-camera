@@ -80,10 +80,10 @@ day-mock = "0.*"
 java = ["src/DayCamera.java"]
 # CameraX: the camera2 backend, lifecycle binding, and the PreviewView widget.
 gradle-dependencies = [
-    "androidx.camera:camera-core:1.5.1",
-    "androidx.camera:camera-camera2:1.5.1",
-    "androidx.camera:camera-lifecycle:1.5.1",
-    "androidx.camera:camera-view:1.5.1",
+    "androidx.camera:camera-core:1.7.0",
+    "androidx.camera:camera-camera2:1.7.0",
+    "androidx.camera:camera-lifecycle:1.7.0",
+    "androidx.camera:camera-view:1.7.0",
 ]
 
 # --- iOS backend contribution ---
